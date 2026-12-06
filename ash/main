@@ -27,13 +27,7 @@ function _extra_anonv_uninstall {
 }
 
 function _extra_anonv_update {
-    old_path=$PWD
-    cd ${HOME}/.config/nvim/lua/anonv
-    if [[ ! -z $(git fetch --dry-run) ]]; then
-        git pull
-    fi
-
-    cd $old_path
+    ash git_update "${HOME}/.config/nvim/lua/anonv"
 }
 
 function _extra_anonv_deps {
