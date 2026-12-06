@@ -2,12 +2,12 @@
 # AnoNV extra for ash. Shared behaviour comes from ash-cli's lib/extra.sh
 
 if [[ -z "$ASH_ROOT" ]]; then
-    source "${HOME}/.local/ash/a.sh"
+    source "${ASH_PREFIX:-$HOME/.local}/ash/a.sh"
 fi
 
 EXTRA_NAME=anonv
 EXTRA_TITLE=AnoNV
-EXTRA_DEST="${HOME}/.config/nvim/lua/anonv"
+EXTRA_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/nvim/lua/anonv"
 
 function _extra_anonv_deps {
     case $ASH_PKGMAN in

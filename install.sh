@@ -2,12 +2,12 @@
 # (C) Anonoei, Licenced under the MIT license
 
 AINST_SRC="https://github.com/Anonoei/anonv"
-AINST_ROOT="${HOME}/.config/nvim/lua/anonv"
+AINST_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/nvim/lua/anonv"
 # ---------------------- #
 
 # --- bootstrap shared helpers (installed copy, else fetched) --- #
 if ! declare -F ash_has &>/dev/null; then
-    _ASH_LIB="${ASH_ROOT:-$HOME/.local/ash}/lib/common.sh"
+    _ASH_LIB="${ASH_ROOT:-${ASH_PREFIX:-$HOME/.local}/ash}/lib/common.sh"
     if [[ -f "$_ASH_LIB" ]]; then
         source "$_ASH_LIB"
     else
@@ -47,14 +47,14 @@ function anonv_pre {
 }
 function anonv_post {
     echo "Writing nvim/init.lua"
-    if [ -f "${HOME}/.config/nvim/init.vim" ]; then
-        mv "${HOME}/.config/nvim/init.vim" "${HOME}/.config/nvim/init.vim-bak"
+    if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/nvim/init.vim" ]; then
+        mv "${XDG_CONFIG_HOME:-$HOME/.config}/nvim/init.vim" "${XDG_CONFIG_HOME:-$HOME/.config}/nvim/init.vim-bak"
     fi
-    if [ -f "${HOME}/.config/nvim/init.lua" ]; then
-        mv "${HOME}/.config/nvim/init.lua" "${HOME}/.config/nvim/init.lua-bak"
+    if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/nvim/init.lua" ]; then
+        mv "${XDG_CONFIG_HOME:-$HOME/.config}/nvim/init.lua" "${XDG_CONFIG_HOME:-$HOME/.config}/nvim/init.lua-bak"
     fi
 
-    echo "require('anonv')" > "${HOME}/.config/nvim/init.lua"
+    echo "require('anonv')" > "${XDG_CONFIG_HOME:-$HOME/.config}/nvim/init.lua"
 
     echo "Please install dependencies, or neovim will throw errors"
 }
