@@ -39,7 +39,7 @@ function _parse_args {
             exit 1
             ;;
     esac
-    _parse_args $*
+    _parse_args "$@"
 }
 
 function anonv_pre {
@@ -61,7 +61,7 @@ function anonv_post {
 
 if [ "${BASH_SOURCE[0]}" -ef "$0" ]
 then
-    _parse_args $*
+    _parse_args "$@"
     echo '     ___                _   ___    __'
     echo '    /   |  ____  ____  / | / / |  / /'
     echo '   / /| | / __ \/ __ \/  |/ /| | / / '

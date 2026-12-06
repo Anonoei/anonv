@@ -1,4 +1,5 @@
 #!/bin/bash
+# shellcheck disable=SC2034  # EXTRA_* are read by lib/extra.sh
 # AnoNV extra for ash. Shared behaviour comes from ash-cli's lib/extra.sh
 
 if [[ -z "$ASH_ROOT" ]]; then
